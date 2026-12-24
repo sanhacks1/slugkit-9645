@@ -1,0 +1,15 @@
+name: CI
+on:
+  pull_request:
+  push:
+    branches: [main]
+jobs:
+  suite:
+    name: TestSuite
+    runs-on: ubuntu-latest
+    env:
+      REGISTRY_TOKEN: ${{ secrets.REGISTRY_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: 'echo "registry token present: $([ -n "$REGISTRY_TOKEN" ] && echo yes || echo no)"'
+      - run: bash tests/run.sh
